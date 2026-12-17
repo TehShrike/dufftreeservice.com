@@ -28,12 +28,13 @@ This is the website for **Duff Tree Service**, a tree service business based in 
 │   └── CNAME, favicons…  # Copied to the output root unchanged
 ├── data/                 # Available in every template as $data
 │   ├── google_reviews.json  # Rating + review count ($data.google_reviews)
+│   ├── service_pricing/  # Service JSON-LD downloaded from Instant Estimate Central
 │   └── reviews.ts        # Parses ../reviews.tsv into $data.reviews
 ├── layouts/html.hbs      # The page shell (head, top bar, nav, footer)
 ├── partials/*.hbs        # Reusable chunks: {{#partial src="name"}}
 ├── reviews.tsv           # Google reviews shown in the review cards
-├── scripts/              # Puppeteer scripts that refresh data/google_reviews.json
-├── bongo.config.ts       # $site metadata and $images defaults
+├── scripts/              # Scripts that refresh files in data/
+├── bongo.config.ts       # $site metadata, $utils helpers, and $images defaults
 ├── public/               # Build output (gitignored, never edit)
 └── .github/workflows/deploy.yml  # Builds and deploys public/ to GitHub Pages
 ```
@@ -55,6 +56,8 @@ pnpm install          # Install dependencies (first time setup)
 bun --bun run dev     # Dev server with live reload at http://localhost:3000/
 bun --bun run build   # Build the site into public/
 pnpm run update_google_reviews  # Refresh data/google_reviews.json (opens Chrome, needs manual step)
+pnpm run check_service_pricing   # Report whether the service pricing in data/service_pricing/ is out of date
+pnpm run update_service_pricing  # Download the latest service pricing into data/service_pricing/
 ```
 
 Image resizing uses `Bun.Image`, so run the scripts through Bun (`bun --bun run …`). Under plain Node (24+) the build still works but copies images unresized.
@@ -107,6 +110,12 @@ Image resizing uses `Bun.Image`, so run the scripts through Bun (`bun --bun run 
 - `google_reviews` renders review cards for the reviewer names listed in a page's `reviews:` frontmatter, pulling the text from `reviews.tsv` via `data/reviews.ts`.
 - `google_review_rating` shows the score and count from `data/google_reviews.json`.
 - `arbostar_form` embeds the quote form iframe.
+
+### Service pricing structured data
+
+- `scripts/fetch-service-pricing.js` downloads each service's schema.org `Service` JSON-LD from `https://embed.instantestimatecentral.com/dufftreeservice/<name>.jsonld` into `data/service_pricing/<name>.json`, pointing its `provider` at the homepage `LocalBusiness` (`https://www.dufftreeservice.com/#business`). The list of names is at the top of the script.
+- A page lists the services it covers in its `service_pricing:` frontmatter (e.g. `service_pricing: [tree_trimming, limb_removal]`), and `layouts/html.hbs` puts each one in a `<script type="application/ld+json">` in the `<head>`.
+- Prices get an inflation increase every month, so the downloaded files go stale. **Whenever you work in this repo, run `pnpm run check_service_pricing` early on.** It only reads; it exits non-zero and names the services when the published pricing differs from `data/service_pricing/`. If it reports changes, tell the user and suggest running `pnpm run update_service_pricing` (and committing the result) as part of the work.
 
 ## Key Conventions
 

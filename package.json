@@ -10,7 +10,9 @@
 	"scripts": {
 		"dev": "bongo dev",
 		"build": "bongo build",
-		"update_google_reviews": "node scripts/fetch-google-reviews.js && node scripts/parse-google-reviews.js"
+		"update_google_reviews": "node scripts/fetch-google-reviews.js && node scripts/parse-google-reviews.js",
+		"update_service_pricing": "node scripts/fetch-service-pricing.js",
+		"check_service_pricing": "node scripts/fetch-service-pricing.js --check"
 	},
 	"dependencies": {
 		"bongo": "npm:@bongo/bongo@^1.0.0"
