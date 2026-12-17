@@ -11,7 +11,7 @@
 		"priceCurrency": "USD",
 		"lowPrice": "720",
 		"highPrice": "6400",
-		"offerCount": 5,
+		"offerCount": 12,
 		"offers": [
 			{
 				"@type": "Offer",
@@ -29,16 +29,65 @@
 			},
 			{
 				"@type": "Offer",
-				"name": "Tree Removal (16-20 inches diameter, some branches over something)",
-				"description": "Trunk diameter: 16-20 inches; branches over structure: some branches over something; fence: no; adjacent to street or alley: yes",
-				"price": "1400",
+				"name": "Tree Removal (16-20 inches diameter)",
+				"description": "Trunk diameter: 16-20 inches; branches over structure: nothing underneath; fence: no; adjacent to street or alley: yes",
+				"price": "1250",
 				"priceCurrency": "USD"
 			},
 			{
 				"@type": "Offer",
-				"name": "Tree Removal (26-32 inches diameter, some branches over something, single gate fence, not adjacent to street or alley)",
-				"description": "Trunk diameter: 26-32 inches; branches over structure: some branches over something; fence: single gate; adjacent to street or alley: no",
-				"price": "4350",
+				"name": "Tree Removal (21-25 inches diameter)",
+				"description": "Trunk diameter: 21-25 inches; branches over structure: nothing underneath; fence: no; adjacent to street or alley: yes",
+				"price": "1650",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Removal (26-32 inches diameter)",
+				"description": "Trunk diameter: 26-32 inches; branches over structure: nothing underneath; fence: no; adjacent to street or alley: yes",
+				"price": "2550",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Removal (33-40 inches diameter)",
+				"description": "Trunk diameter: 33-40 inches; branches over structure: nothing underneath; fence: no; adjacent to street or alley: yes",
+				"price": "3250",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Removal (21-25 inches diameter, some branches over something)",
+				"description": "Trunk diameter: 21-25 inches; branches over structure: some branches over something; fence: no; adjacent to street or alley: yes",
+				"price": "1900",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Removal (21-25 inches diameter, all big branches are over something)",
+				"description": "Trunk diameter: 21-25 inches; branches over structure: all big branches are over something; fence: no; adjacent to street or alley: yes",
+				"price": "2300",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Removal (21-25 inches diameter, single gate fence)",
+				"description": "Trunk diameter: 21-25 inches; branches over structure: nothing underneath; fence: single gate; adjacent to street or alley: yes",
+				"price": "2050",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Removal (21-25 inches diameter, double gate fence)",
+				"description": "Trunk diameter: 21-25 inches; branches over structure: nothing underneath; fence: double gate; adjacent to street or alley: yes",
+				"price": "1800",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Removal (21-25 inches diameter, not adjacent to street or alley)",
+				"description": "Trunk diameter: 21-25 inches; branches over structure: nothing underneath; fence: no; adjacent to street or alley: no",
+				"price": "2150",
 				"priceCurrency": "USD"
 			},
 			{

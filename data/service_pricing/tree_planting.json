@@ -10,8 +10,8 @@
 		"@type": "AggregateOffer",
 		"priceCurrency": "USD",
 		"lowPrice": "100",
-		"highPrice": "1100",
-		"offerCount": 5,
+		"highPrice": "2050",
+		"offerCount": 6,
 		"offers": [
 			{
 				"@type": "Offer",
@@ -46,6 +46,13 @@
 				"name": "Tree Planting (3 trees, 7 gallons)",
 				"description": "Container size: 7 gallons; quantity: 3 trees (includes multi-tree discount)",
 				"price": "1100",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Planting (6 trees, 7 gallons)",
+				"description": "Container size: 7 gallons; quantity: 6 trees (includes multi-tree discount)",
+				"price": "2050",
 				"priceCurrency": "USD"
 			}
 		]

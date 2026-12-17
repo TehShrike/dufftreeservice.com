@@ -11,34 +11,83 @@
 		"priceCurrency": "USD",
 		"lowPrice": "720",
 		"highPrice": "3150",
-		"offerCount": 5,
+		"offerCount": 12,
 		"offers": [
 			{
 				"@type": "Offer",
-				"name": "Limb Removal (3-5 inches limb, under 15 feet)",
-				"description": "Limb diameter: 3-5 inches; height from ground: under 15 feet; broken limb: no; branches over structure: no; easy to haul out: yes",
+				"name": "Limb Removal (1-3 inches limb, under 15 feet)",
+				"description": "Limb diameter: 1-3 inches; height from ground: under 15 feet; broken limb: no; branches over structure: no; easy to haul out: yes",
 				"price": "720",
 				"priceCurrency": "USD"
 			},
 			{
 				"@type": "Offer",
-				"name": "Limb Removal (6-9 inches limb, 15-20 feet)",
-				"description": "Limb diameter: 6-9 inches; height from ground: 15-20 feet; broken limb: no; branches over structure: no; easy to haul out: yes",
+				"name": "Limb Removal (6-9 inches limb, under 15 feet)",
+				"description": "Limb diameter: 6-9 inches; height from ground: under 15 feet; broken limb: no; branches over structure: no; easy to haul out: yes",
 				"price": "820",
 				"priceCurrency": "USD"
 			},
 			{
 				"@type": "Offer",
-				"name": "Limb Removal (6-9 inches limb, higher than 20 feet, broken, over structure)",
-				"description": "Limb diameter: 6-9 inches; height from ground: higher than 20 feet; broken limb: yes; branches over structure: yes; easy to haul out: yes",
-				"price": "1250",
+				"name": "Limb Removal (6-9 inches limb, higher than 20 feet)",
+				"description": "Limb diameter: 6-9 inches; height from ground: higher than 20 feet; broken limb: no; branches over structure: no; easy to haul out: yes",
+				"price": "820",
 				"priceCurrency": "USD"
 			},
 			{
 				"@type": "Offer",
-				"name": "Limb Removal (10-13 inches limb, higher than 20 feet, over structure, difficult haul-out)",
-				"description": "Limb diameter: 10-13 inches; height from ground: higher than 20 feet; broken limb: no; branches over structure: yes; easy to haul out: no",
+				"name": "Limb Removal (10-13 inches limb, higher than 20 feet)",
+				"description": "Limb diameter: 10-13 inches; height from ground: higher than 20 feet; broken limb: no; branches over structure: no; easy to haul out: yes",
+				"price": "920",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Limb Removal (14+ inches limb, higher than 20 feet)",
+				"description": "Limb diameter: 14+ inches; height from ground: higher than 20 feet; broken limb: no; branches over structure: no; easy to haul out: yes",
 				"price": "1450",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Limb Removal (6-9 inches limb, higher than 20 feet, broken)",
+				"description": "Limb diameter: 6-9 inches; height from ground: higher than 20 feet; broken limb: yes; branches over structure: no; easy to haul out: yes",
+				"price": "1000",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Limb Removal (6-9 inches limb, higher than 20 feet, over structure)",
+				"description": "Limb diameter: 6-9 inches; height from ground: higher than 20 feet; broken limb: no; branches over structure: yes; easy to haul out: yes",
+				"price": "1000",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Limb Removal (6-9 inches limb, higher than 20 feet, difficult haul-out)",
+				"description": "Limb diameter: 6-9 inches; height from ground: higher than 20 feet; broken limb: no; branches over structure: no; easy to haul out: no",
+				"price": "1000",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Limb Removal (14+ inches limb, higher than 20 feet, broken)",
+				"description": "Limb diameter: 14+ inches; height from ground: higher than 20 feet; broken limb: yes; branches over structure: no; easy to haul out: yes",
+				"price": "2000",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Limb Removal (14+ inches limb, higher than 20 feet, over structure)",
+				"description": "Limb diameter: 14+ inches; height from ground: higher than 20 feet; broken limb: no; branches over structure: yes; easy to haul out: yes",
+				"price": "2000",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Limb Removal (14+ inches limb, higher than 20 feet, difficult haul-out)",
+				"description": "Limb diameter: 14+ inches; height from ground: higher than 20 feet; broken limb: no; branches over structure: no; easy to haul out: no",
+				"price": "2000",
 				"priceCurrency": "USD"
 			},
 			{
