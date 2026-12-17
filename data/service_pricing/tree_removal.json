@@ -1,0 +1,53 @@
+{
+	"@context": "https://schema.org",
+	"@type": "Service",
+	"name": "Tree Removal",
+	"serviceType": "Tree Removal",
+	"provider": {
+		"@id": "https://www.dufftreeservice.com/#business"
+	},
+	"offers": {
+		"@type": "AggregateOffer",
+		"priceCurrency": "USD",
+		"lowPrice": "720",
+		"highPrice": "6400",
+		"offerCount": 5,
+		"offers": [
+			{
+				"@type": "Offer",
+				"name": "Tree Removal (6-10 inches diameter)",
+				"description": "Trunk diameter: 6-10 inches; branches over structure: nothing underneath; fence: no; adjacent to street or alley: yes",
+				"price": "720",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Removal (11-15 inches diameter)",
+				"description": "Trunk diameter: 11-15 inches; branches over structure: nothing underneath; fence: no; adjacent to street or alley: yes",
+				"price": "920",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Removal (16-20 inches diameter, some branches over something)",
+				"description": "Trunk diameter: 16-20 inches; branches over structure: some branches over something; fence: no; adjacent to street or alley: yes",
+				"price": "1400",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Removal (26-32 inches diameter, some branches over something, single gate fence, not adjacent to street or alley)",
+				"description": "Trunk diameter: 26-32 inches; branches over structure: some branches over something; fence: single gate; adjacent to street or alley: no",
+				"price": "4350",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Removal (33-40 inches diameter, all big branches are over something, single gate fence, not adjacent to street or alley)",
+				"description": "Trunk diameter: 33-40 inches; branches over structure: all big branches are over something; fence: single gate; adjacent to street or alley: no",
+				"price": "6400",
+				"priceCurrency": "USD"
+			}
+		]
+	}
+}

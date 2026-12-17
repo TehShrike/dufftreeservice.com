@@ -1,0 +1,53 @@
+{
+	"@context": "https://schema.org",
+	"@type": "Service",
+	"name": "Limb removal",
+	"serviceType": "Tree Limb Removal",
+	"provider": {
+		"@id": "https://www.dufftreeservice.com/#business"
+	},
+	"offers": {
+		"@type": "AggregateOffer",
+		"priceCurrency": "USD",
+		"lowPrice": "720",
+		"highPrice": "3150",
+		"offerCount": 5,
+		"offers": [
+			{
+				"@type": "Offer",
+				"name": "Limb Removal (3-5 inches limb, under 15 feet)",
+				"description": "Limb diameter: 3-5 inches; height from ground: under 15 feet; broken limb: no; branches over structure: no; easy to haul out: yes",
+				"price": "720",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Limb Removal (6-9 inches limb, 15-20 feet)",
+				"description": "Limb diameter: 6-9 inches; height from ground: 15-20 feet; broken limb: no; branches over structure: no; easy to haul out: yes",
+				"price": "820",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Limb Removal (6-9 inches limb, higher than 20 feet, broken, over structure)",
+				"description": "Limb diameter: 6-9 inches; height from ground: higher than 20 feet; broken limb: yes; branches over structure: yes; easy to haul out: yes",
+				"price": "1250",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Limb Removal (10-13 inches limb, higher than 20 feet, over structure, difficult haul-out)",
+				"description": "Limb diameter: 10-13 inches; height from ground: higher than 20 feet; broken limb: no; branches over structure: yes; easy to haul out: no",
+				"price": "1450",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Limb Removal (14+ inches limb, higher than 20 feet, broken, over structure, difficult haul-out)",
+				"description": "Limb diameter: 14+ inches; height from ground: higher than 20 feet; broken limb: yes; branches over structure: yes; easy to haul out: no",
+				"price": "3150",
+				"priceCurrency": "USD"
+			}
+		]
+	}
+}

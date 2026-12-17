@@ -1,0 +1,53 @@
+{
+	"@context": "https://schema.org",
+	"@type": "Service",
+	"name": "Tree Planting",
+	"serviceType": "Tree Planting",
+	"provider": {
+		"@id": "https://www.dufftreeservice.com/#business"
+	},
+	"offers": {
+		"@type": "AggregateOffer",
+		"priceCurrency": "USD",
+		"lowPrice": "100",
+		"highPrice": "1100",
+		"offerCount": 5,
+		"offers": [
+			{
+				"@type": "Offer",
+				"name": "Tree Planting (1 tree, 1 gallon)",
+				"description": "Container size: 1 gallon; quantity: 1 tree",
+				"price": "100",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Planting (1 tree, 3 gallons)",
+				"description": "Container size: 3 gallons; quantity: 1 tree",
+				"price": "190",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Planting (1 tree, 7 gallons)",
+				"description": "Container size: 7 gallons; quantity: 1 tree",
+				"price": "440",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Planting (1 tree, 15 gallons)",
+				"description": "Container size: 15 gallons; quantity: 1 tree",
+				"price": "720",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Planting (3 trees, 7 gallons)",
+				"description": "Container size: 7 gallons; quantity: 3 trees (includes multi-tree discount)",
+				"price": "1100",
+				"priceCurrency": "USD"
+			}
+		]
+	}
+}

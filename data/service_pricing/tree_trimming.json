@@ -1,0 +1,53 @@
+{
+	"@context": "https://schema.org",
+	"@type": "Service",
+	"name": "Tree Trimming",
+	"serviceType": "Tree Trimming and Pruning",
+	"provider": {
+		"@id": "https://www.dufftreeservice.com/#business"
+	},
+	"offers": {
+		"@type": "AggregateOffer",
+		"priceCurrency": "USD",
+		"lowPrice": "720",
+		"highPrice": "2950",
+		"offerCount": 5,
+		"offers": [
+			{
+				"@type": "Offer",
+				"name": "Tree Trimming (6-10 inches diameter, just the necessities trim)",
+				"description": "Trunk diameter: 6-10 inches; trim type: just the necessities; tree variety: other; raise canopy: no; pruned by arborist recently: no",
+				"price": "720",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Trimming (11-15 inches diameter, normal trim)",
+				"description": "Trunk diameter: 11-15 inches; trim type: normal; tree variety: other; raise canopy: no; pruned by arborist recently: no",
+				"price": "820",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Trimming (16-20 inches diameter, normal trim, raise canopy)",
+				"description": "Trunk diameter: 16-20 inches; trim type: normal; tree variety: other; raise canopy: yes; pruned by arborist recently: no",
+				"price": "1000",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Trimming (26-32 inches diameter, normal trim, oak)",
+				"description": "Trunk diameter: 26-32 inches; trim type: normal; tree variety: oak; raise canopy: no; pruned by arborist recently: no",
+				"price": "1550",
+				"priceCurrency": "USD"
+			},
+			{
+				"@type": "Offer",
+				"name": "Tree Trimming (33-40 inches diameter, premium trim, oak, raise canopy)",
+				"description": "Trunk diameter: 33-40 inches; trim type: premium; tree variety: oak; raise canopy: yes; pruned by arborist recently: no",
+				"price": "2950",
+				"priceCurrency": "USD"
+			}
+		]
+	}
+}
