@@ -67,6 +67,63 @@
 		text-align: center;
 		margin: 0 8px;
 	}
+
+	.quote-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 12px 32px;
+
+		@media (max-width: 500px) {
+			column-gap: 12px;
+			margin: 0 -20px;
+		}
+	}
+
+	.naa-badge {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 4px;
+		font-size: 13px;
+		line-height: 1.25;
+		text-align: center;
+		color: var(--brand_gray);
+
+		img {
+			width: 100px;
+		}
+
+		@media (max-width: 500px) {
+			font-size: 11px;
+
+			img {
+				width: 72px;
+			}
+		}
+	}
+
+	quote-and-pricing {
+		width: auto;
+		white-space: nowrap;
+
+		@media (max-width: 500px) {
+			font-size: 16px;
+		}
+
+		&.open {
+			flex-basis: 100%;
+			order: -1;
+			white-space: normal;
+		}
+	}
+
+	@media (max-width: 500px) {
+		.quote-row:has(.open) {
+			margin: 0;
+		}
+	}
 </style>
 
 <div style="position: relative; margin-top: calc(-1 * var(--large-gap));">
@@ -97,13 +154,20 @@
 </div>
 
 <div class="padded_content main-content-column">
-	<div style="display: flex; align-items: center; justify-content: center; gap: clamp(10px, 4vw, 32px); flex-wrap: wrap;">
-		<div class="sans-serif" style="display: flex; flex-direction: column; align-items: center; font-size: 16px;">
-			<bongo:image src="pictures/nebraska_arborists_association.webp" alt="Nebraska Arborists Association logo" style="width: clamp(88px, 20vw, 150px); height: auto" sizes="150px" />
-			NAA Certified Arborist
+	<div class="quote-row">
+		<div class="sans-serif naa-badge">
+			<bongo:image
+				src="pictures/nebraska_arborists_association.webp"
+				alt="Nebraska Arborists Association logo"
+				sizes="100px"
+			/>
+			<span>NAA Certified<br>Arborist</span>
 		</div>
 		<script type="module" src="https://embed.instantestimatecentral.com/dufftreeservice/quote_and_pricing.js"></script>
-		<quote-and-pricing size="1.2"></quote-and-pricing>
+		<quote-and-pricing
+			size="1.2"
+			onclick="if (event.composedPath()[0].closest('button')) this.classList.add('open')"
+		></quote-and-pricing>
 	</div>
 
 	<p class=sans-serif style="font-size: 26px; text-align: center;">
