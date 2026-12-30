@@ -67,6 +67,63 @@
 		text-align: center;
 		margin: 0 8px;
 	}
+
+	.quote-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 12px 32px;
+
+		@media (max-width: 500px) {
+			column-gap: 12px;
+			margin: 0 -20px;
+		}
+	}
+
+	.naa-badge {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 4px;
+		font-size: 13px;
+		line-height: 1.25;
+		text-align: center;
+		color: var(--brand_gray);
+
+		img {
+			width: 100px;
+		}
+
+		@media (max-width: 500px) {
+			font-size: 11px;
+
+			img {
+				width: 72px;
+			}
+		}
+	}
+
+	quote-and-pricing {
+		width: auto;
+		white-space: nowrap;
+
+		@media (max-width: 500px) {
+			font-size: 16px;
+		}
+
+		&.open {
+			flex-basis: 100%;
+			order: -1;
+			white-space: normal;
+		}
+	}
+
+	@media (max-width: 500px) {
+		.quote-row:has(.open) {
+			margin: 0;
+		}
+	}
 </style>
 
 <div style="position: relative; margin-top: calc(-1 * var(--large-gap));">
@@ -97,23 +154,25 @@
 </div>
 
 <div class="padded_content main-content-column">
-	<p style="display: flex; align-items: center; justify-content: center;">
+	<div class="quote-row">
+		<div class="sans-serif naa-badge">
+			<bongo:image
+				src="pictures/nebraska_arborists_association.webp"
+				alt="Nebraska Arborists Association logo"
+				sizes="100px"
+			/>
+			<span>NAA Certified<br>Arborist</span>
+		</div>
 		<script type="module" src="https://embed.instantestimatecentral.com/dufftreeservice/quote_and_pricing.js"></script>
-		<quote-and-pricing size="1.2"></quote-and-pricing>
-	</p>
+		<quote-and-pricing
+			size="1.2"
+			onclick="if (event.composedPath()[0].closest('button')) this.classList.add('open')"
+		></quote-and-pricing>
+	</div>
 
 	<p class=sans-serif style="font-size: 26px; text-align: center;">
 		We <span style="color: var(--brand_orange)">love</span> trees, and we're pretty sure your <span style="color: var(--brand_dark_green)">trees</span> will love us.
 	</p>
-
-	<p>
-		Email us directly: <a href="mailto:andrew@dufftreeservice.com">andrew@dufftreeservice.com</a> or call us at <a href="tel:402-936-8050">402-936-8050</a>.
-	</p>
-
-	<div class="sans-serif" style="display: flex; flex-direction: column; align-items: center; font-size: 26px;">
-		<bongo:image src="pictures/nebraska_arborists_association.webp" alt="Nebraska Arborists Association logo" style="max-width: 200px" sizes="200px" />
-		NAA Certified Arborist
-	</div>
 
 	{{#partial src="google_reviews"}}
 
@@ -146,4 +205,8 @@
 			<bongo:image src="pictures/index_informed_individuals.jpg" sizes="300px" />
 		</div>
 	</div>
+
+	<p style="text-align: center; overflow-wrap: anywhere;">
+		Email us directly: <a href="mailto:andrew@dufftreeservice.com">andrew@dufftreeservice.com</a> or call us at <a href="tel:402-936-8050">402-936-8050</a>.
+	</p>
 </div>
