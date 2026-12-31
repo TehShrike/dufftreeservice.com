@@ -67,6 +67,30 @@
 		text-align: center;
 		margin: 0 8px;
 	}
+	.home-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: flex-start;
+		gap: 1rem;
+	}
+	.home-actions quote-and-pricing {
+		width: max-content;
+		max-width: 100%;
+	}
+	.spa-link, .spa-link:visited {
+		padding: 12px 24px;
+		border-radius: 12px;
+		background: var(--brand_dark_green);
+		color: white;
+		font: 600 1.2em/27px Arial, sans-serif;
+		text-decoration: none;
+	}
+	.spa-link:hover, .spa-link:focus-visible { background: #205619; }
+	@media (max-width: 480px) {
+		.spa-link { padding: .6rem 1rem; }
+		.home-actions { margin-inline: -16px; }
+	}
 </style>
 
 <div style="position: relative; margin-top: calc(-1 * var(--large-gap));">
@@ -97,10 +121,11 @@
 </div>
 
 <div class="padded_content main-content-column">
-	<p style="display: flex; align-items: center; justify-content: center;">
+	<div class="home-actions">
 		<script type="module" src="https://embed.instantestimatecentral.com/dufftreeservice/quote_and_pricing.js"></script>
 		<quote-and-pricing size="1.2"></quote-and-pricing>
-	</p>
+		<a class="spa-link" href="/tree_spa.html">Tree Spa</a>
+	</div>
 
 	<p class=sans-serif style="font-size: 26px; text-align: center;">
 		We <span style="color: var(--brand_orange)">love</span> trees, and we're pretty sure your <span style="color: var(--brand_dark_green)">trees</span> will love us.

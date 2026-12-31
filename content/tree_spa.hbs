@@ -1,0 +1,500 @@
+---
+title: Tree Spa Package
+url: /tree_spa.html
+---
+<style>
+	.tree-spa { line-height: 1.5; }
+	.tree-spa .spa-layers { width: min(100%, 340px); margin: auto; }
+	.tree-spa .spa-layers img { display: block; width: 100%; height: auto; }
+	.tree-spa .spa-steps, .tree-spa .spa-options {
+		display: grid;
+		gap: 16px;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.tree-spa .spa-steps {
+		list-style: decimal-leading-zero inside;
+		row-gap: 24px;
+		column-gap: 32px;
+	}
+	.spa-steps li { border-top: 2px solid var(--brand_light); padding-top: 10px; }
+	.spa-steps li::marker, .spa-steps strong {
+		font: bold 17px Tahoma, sans-serif;
+		color: var(--brand_dark_green);
+	}
+	.spa-steps img { display: block; width: 100%; height: auto; margin: 10px 0; border-radius: 6px; }
+	.spa-steps p { margin-top: 5px; }
+	.tree-spa .spa-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.spa-options label {
+		display: grid;
+		justify-items: center;
+		gap: 4px;
+		padding: 16px 8px;
+		background: white;
+		border: 2px solid #d6ddd3;
+		border-radius: 8px;
+		cursor: pointer;
+	}
+	.spa-options label:has(:checked) { background: #edf3e9; border-color: var(--brand_dark_green); }
+	.spa-options label:focus-within { outline: 3px solid var(--brand_orange); outline-offset: 2px; }
+	.spa-options input { accent-color: var(--brand_dark_green); width: 20px; height: 20px; }
+	.spa-options strong { font: bold 21px Tahoma, sans-serif; }
+	.spa-options b { font: bold 30px Tahoma, sans-serif; color: var(--brand_dark_green); }
+	.spa-book { padding: 16px; text-align: center; background: #edf3e9; border-radius: 8px; }
+	.tree-spa .spa-submit {
+		background: var(--brand_dark_green);
+		color: white;
+		font: bold 17px Tahoma, sans-serif;
+		border: none;
+		border-radius: 6px;
+		padding: 14px 32px;
+		cursor: pointer;
+	}
+	.tree-spa .spa-submit:hover { background: #205619; }
+	.tree-spa .spa-submit:disabled { opacity: .6; cursor: default; }
+	#spa-dialog {
+		box-sizing: border-box;
+		width: min(560px, 94vw);
+		max-height: 92dvh;
+		padding: clamp(16px, 4vw, 28px);
+		border: 0;
+		border-radius: 12px;
+		overscroll-behavior: contain;
+		color: var(--brand_black);
+	}
+	#spa-dialog::backdrop { background: rgb(10 32 12 / 65%); }
+	body:has(#spa-dialog[open]) { overflow: hidden; }
+	#spa-dialog h2 { text-align: left; }
+	#spa-close { float: right; background: none; border: none; font-size: 28px; cursor: pointer; width: 42px; }
+	#spa-details label { display: grid; gap: 4px; font-weight: bold; }
+	#spa-details input:not([type=checkbox]), #spa-details textarea {
+		box-sizing: border-box;
+		width: 100%;
+		min-width: 0;
+		padding: 10px;
+		border: 1px solid #858c82;
+		border-radius: 5px;
+		font: 16px/1.4 sans-serif;
+	}
+	#spa-details .spa-terms { background: #edf3e9; border-radius: 8px; padding: 14px; }
+	#spa-details .spa-addon { padding: 14px; border: 2px solid var(--brand_orange); border-radius: 8px; }
+	#spa-second { border: 0; padding: 0; margin: 12px 0 0; min-width: 0; }
+	#spa-second select { width: 100%; padding: 10px 4px; font-size: 16px; margin-bottom: 12px; }
+	#spa-total { color: var(--brand_dark_green); font-size: 20px; }
+	#spa-details .spa-consent { display: flex; gap: 10px; align-items: flex-start; font-weight: normal; }
+	#spa-details input[type=checkbox] { flex: none; width: 20px; height: 20px; accent-color: var(--brand_dark_green); }
+	#spa-status:empty { display: none; }
+	#spa-review dl { overflow-wrap: anywhere; }
+	#spa-review dt { font-weight: bold; color: var(--brand_dark_green); margin-top: 12px; }
+	#spa-review dd { margin: 0; white-space: pre-wrap; }
+	#spa-review .spa-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+	#spa-review .spa-actions button { background: white; color: var(--brand_dark_green); border: 1px solid currentColor; padding: 12px; }
+	#spa-review .spa-submit[hidden] { display: none; }
+	#spa-review p, #spa-status { padding: 12px; background: #edf3e9; border-radius: 6px; margin-top: 12px; }
+	#spa-details .spa-invalid { outline: 2px solid #a13218; }
+	.spa-check { padding: 20px; background: #edf3e9; border-radius: 8px; }
+	.spa-check ul { padding-left: 1.25em; }
+	.spa-check li + li { margin-top: 8px; }
+	.spa-faq details { border-bottom: 1px solid #d6ddd3; padding: 14px 0; }
+	.spa-faq summary { color: var(--brand_dark_green); cursor: pointer; font-weight: bold; }
+	.spa-faq details p { margin-top: 8px; }
+	@media (max-width: 650px) {
+		.tree-spa .spa-steps, .tree-spa .spa-options { grid-template-columns: 1fr; }
+	}
+</style>
+<div class="padded_content main-content-column tree-spa">
+	<div class="column-gap-16">
+		<h1>Tree Spa™ Package</h1>
+		<div class="image-and-text">
+			<div class="column-gap-16" style="flex: 1; min-width: 0; justify-content: center;">
+				<p>A Tree Spa is a six-step process that improves a tree’s overall health by improving the condition of its soil and roots. Almost every urban tree could benefit from a Tree Spa. For some, it could be a lifesaving treatment. For others, it may just be a boost to help them thrive even more.</p>
+				<p>Conditions in Omaha can make it tough for a tree. Heavy clay soil, thick turf grass, cold, dry winters and improper planting can all stress a tree’s root system. Consider giving your tree a break with a Tree Spa!</p>
+				<a href="#packages">Choose your tree’s size ↓</a>
+				<a href="#tree-spa-faq">Read the homeowner FAQ ↓</a>
+			</div>
+			<div class="spa-layers">
+				<bongo:image src="pictures/tree-spa-layers.png" alt="A technician exposes oak roots beside pruning shears. Above the roots, an exploded view separates the radial trench pattern, soil amendments, soil injection and mulch." sizes="(max-width: 404px) calc(100vw - 64px), 340px" fetchpriority="high" />
+			</div>
+		</div>
+	</div>
+	<section class="column-gap-16">
+		<h2>Could your tree benefit from Tree Spa?</h2>
+		<div class="spa-check column-gap-16">
+			<p>Take a look at your tree from across the yard, then walk up to the trunk. Here’s what to look for.</p>
+			<ul>
+				<li><strong>In the branches</strong> — More sky shows through the leaves than last summer, or branches near the top are dying back.</li>
+				<li><strong>On the leaves</strong> — Leaves are smaller than usual, have brown edges or turn color well before nearby trees of the same kind.</li>
+				<li><strong>At the base</strong> — Mulch is piled against the bark, the trunk doesn’t widen at ground level or roots wrap around it.</li>
+				<li><strong>Around the yard</strong> — A new driveway, grading or heavy equipment may have disturbed the roots, even if the work happened years ago.</li>
+			</ul>
+			<p>Several problems can cause the same symptoms. An <a href="/arborist_consultation.html">arborist consultation</a> can help you decide whether to treat the root zone, watch for changes or address another cause.</p>
+		</div>
+	</section>
+	<section class="column-gap-16">
+		<h2>What’s included in every Tree Spa visit</h2>
+		<ol class="spa-steps">
+			<li><strong>Uncover the root flare</strong>
+				<bongo:image src="pictures/tree-spa-root-flare.jpg" alt="Exposed roots wrapping around the base of a tree" sizes="(max-width: 650px) 90vw, 352px" />
+				<p>We expose the spot where the trunk meets the roots and photograph what we find, including decay or roots wrapping around the trunk.</p></li>
+			<li><strong>Prune problem roots</strong>
+				<bongo:image src="pictures/tree-spa-root-pruning.jpg" alt="Arborist pruning a root near the trunk" sizes="(max-width: 650px) 90vw, 352px" />
+				<p>When needed, we trim roots that press against the trunk or bend back on themselves. Severe cases may take several seasons.</p></li>
+			<li><strong>Loosen compacted soil</strong>
+				<bongo:image src="pictures/tree-spa-trenching.jpg" alt="Narrow trenches radiating outward from the trunk" sizes="(max-width: 650px) 90vw, 352px" />
+				<p>We open narrow channels like spokes on a wheel, working outward from the trunk and preserving the roots that anchor the tree.</p></li>
+			<li><strong>Improve the soil</strong>
+				<bongo:image src="pictures/tree-spa-soil-amendment.jpg" alt="A shovel adding dark organic material to a trench" sizes="(max-width: 650px) 90vw, 352px" />
+				<p>We use soil test results to choose amendments, then loosely refill the channels with a blend that includes organic matter.</p></li>
+			<li><strong>Introduce beneficial fungi</strong>
+				<bongo:image src="pictures/tree-spa-injection.jpg" alt="Soil injection tool and treatment bag beside a tree" sizes="(max-width: 650px) 90vw, 352px" />
+				<p>We inject mycorrhizal fungi near the fine roots that take up water and nutrients. Where appropriate, we also add finely ground biochar.</p></li>
+			<li><strong>Finish with wood chips</strong>
+				<bongo:image src="pictures/tree-spa-mulch.jpg" alt="Finished mulch rings around trees in a lawn" sizes="(max-width: 650px) 90vw, 352px" />
+				<p>We spread 2 to 4 inches of coarse wood chips to help hold moisture, keeping the trunk clear and the root flare visible.</p></li>
+		</ol>
+	</section>
+	<section id="packages" class="column-gap-16">
+		<h2>Choose your Tree Spa package</h2>
+		<p>Choose by <strong>trunk diameter</strong>. Wrap a tape measure around the trunk 4½ feet above the ground, measuring from the uphill side. Divide the distance around the trunk by 3.14 to get the diameter in inches.</p>
+		<p>For example, a trunk measuring 63 inches around is about 20 inches across. That’s a Medium.</p>
+		<p>Each price covers one tree in our <a href="/service_area.html">Omaha service area</a>. All three sizes include the same six steps.</p>
+		<form class="column-gap-16" id="spa-booking" aria-label="Book a Tree Spa">
+			<div class="spa-options" role="radiogroup" aria-label="Package size">
+				<label>
+					<input type="radio" name="package" value="Small" required>
+					<strong>Small</strong>
+					<span>Under 15″</span>
+					<b>$685</b>
+				</label>
+				<label>
+					<input type="radio" name="package" value="Medium" required>
+					<strong>Medium</strong>
+					<span>15″ to under 30″</span>
+					<b>$950</b>
+				</label>
+				<label>
+					<input type="radio" name="package" value="Large" required>
+					<strong>Large</strong>
+					<span>30″ and up</span>
+					<b>$1,375</b>
+				</label>
+			</div>
+			<div class="spa-book column-gap-16" aria-live="polite">
+				<p id="spa-selection">Select your tree’s size above.</p>
+				<div><button class="spa-submit" type="submit">BOOK SPA</button></div>
+			</div>
+		</form>
+		<dialog id="spa-dialog" aria-labelledby="spa-heading" data-clarity-mask="true">
+			<button id="spa-close" type="button" aria-label="Close booking form">×</button>
+			<h2 id="spa-heading">Book your Tree Spa</h2>
+			<form id="spa-details" class="column-gap-16" method="dialog">
+				<strong id="spa-summary"></strong>
+				<p>Payment is due when the work is complete. We’ll contact you to arrange a service date.</p>
+				<label>Full name
+					<input name="customer" autocomplete="name" required maxlength="120" autofocus>
+				</label>
+				<label>Service address, city, state and ZIP
+					<textarea name="address" autocomplete="street-address" rows="2" required maxlength="300"></textarea>
+				</label>
+				<label>Email
+					<input name="email" type="email" autocomplete="email" required maxlength="254">
+				</label>
+				<label>Phone
+					<input name="phone" type="tel" autocomplete="tel" required maxlength="30">
+				</label>
+				<label>Describe the tree and where it is on the property
+					<textarea name="tree" rows="3" maxlength="700" placeholder="For example, the maple in the front yard to the left of the driveway." required></textarea>
+				</label>
+				<div class="spa-addon">
+					<label class="spa-consent">
+						<input type="checkbox" name="addTree" aria-controls="spa-second">
+						<strong>Add a second tree at this address for 40% off</strong>
+					</label>
+					<fieldset id="spa-second" disabled hidden>
+						<label>Second tree size and discounted price
+							<select name="secondSize" required>
+								<option value="">Choose a size</option>
+							</select>
+						</label>
+						<label>Describe the second tree and its location
+							<textarea name="secondTree" rows="2" maxlength="700" placeholder="For example, the oak beside the back patio." required></textarea>
+						</label>
+					</fieldset>
+				</div>
+				<div aria-live="polite">
+					<p id="spa-discount"></p>
+					<strong id="spa-total"></strong>
+				</div>
+				<div class="spa-terms column-gap-16">
+					<h3>Payment agreement</h3>
+					<label class="spa-consent">
+						<input type="checkbox" name="consent" value="I agree and sign electronically" required>
+						<span id="spa-agreement"></span>
+					</label>
+					<label>Electronic signature
+						<input name="signature" placeholder="Type your full name to sign" autocomplete="off" required maxlength="120">
+					</label>
+				</div>
+				<button type="submit" class="spa-submit">Check booking details</button>
+			</form>
+			<section id="spa-review" hidden>
+				<p id="spa-preview" hidden><strong>Local preview only.</strong> No visit will be booked.</p>
+				<dl></dl>
+				<div class="spa-actions">
+					<button type="button" class="spa-submit" id="spa-edit">Edit booking details</button>
+					<button type="button" class="spa-submit" id="spa-copy">Email me a copy</button>
+				</div>
+				<small>Opens your email app with a draft addressed to you. Press Send there to keep a copy. This won’t submit your booking.</small>
+				<div id="spa-confirm" class="column-gap-16">
+					<altcha-widget challengeurl="https://executor.instantestimatecentral.com/altcha_challenge"></altcha-widget>
+					<button type="button" class="spa-submit">Sign and book Tree Spa</button>
+				</div>
+			</section>
+			<p id="spa-status" role="status" tabindex="-1"></p>
+		</dialog>
+		<!-- The homepage quote module registers the ALTCHA element used by its email service. -->
+		<script type="module" src="https://embed.instantestimatecentral.com/dufftreeservice/quote_and_pricing.js"></script>
+		<script>
+			(() => {
+				const packages = document.getElementById('spa-booking')
+				const dialog = document.getElementById('spa-dialog')
+				const details = document.getElementById('spa-details')
+				const fields = details.elements
+				const status = document.getElementById('spa-status')
+				const review = document.getElementById('spa-review')
+				const heading = document.getElementById('spa-heading')
+				heading.tabIndex = -1
+				function showReview(visible) {
+					review.hidden = !visible
+					details.style.display = visible ? 'none' : ''
+					heading.textContent = visible ? 'Review your Tree Spa booking' : 'Book your Tree Spa'
+					dialog.scrollTop = 0
+				}
+				const edit = document.getElementById('spa-edit')
+				const copy = document.getElementById('spa-copy')
+				const confirmation = document.getElementById('spa-confirm')
+				let booking
+				edit.onclick = () => {
+					status.textContent = ''
+					showReview(false)
+					fields.customer.focus()
+				}
+				copy.onclick = () => {
+					const rows = Array.from(review.querySelectorAll('dt'), term =>
+						term.textContent + ': ' + term.nextElementSibling.textContent)
+					const note = preview ? 'Local preview only. No booking submitted.' :
+						'Copy of Tree Spa details. Contact Duff Tree Service at 402-936-8050 to confirm scheduling.'
+					const body = [note, ...rows].join('\r\n\r\n')
+					location.href = 'mailto:' + encodeURIComponent(booking.email).replace('%40', '@') +
+						'?subject=Duff%20Tree%20Service%20%E2%80%94%20Tree%20Spa%20details&body=' + encodeURIComponent(body)
+				}
+				const agreement = document.getElementById('spa-agreement')
+				const verification = confirmation.querySelector('altcha-widget')
+				const send = confirmation.querySelector('button')
+				const close = document.getElementById('spa-close')
+				const preview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+				if (preview) {
+					confirmation.remove()
+					document.getElementById('spa-preview').hidden = false
+				}
+				let payload = null
+				verification.addEventListener('statechange', event => {
+					payload = event.detail.state === 'verified' ? event.detail.payload : null
+				})
+				dialog.addEventListener('cancel', event => {
+					if (send.disabled) event.preventDefault()
+				})
+				const second = document.getElementById('spa-second')
+				const discount = document.getElementById('spa-discount')
+				const total = document.getElementById('spa-total')
+				const money = value => '$' + value.toLocaleString('en-US')
+				const prices = new Map()
+				for (const radio of packages.querySelectorAll('input[name=package]')) {
+					const card = radio.closest('label')
+					const price = Number(card.querySelector('b').textContent.replace(/[$,]/g, ''))
+					prices.set(radio.value, price)
+					const range = card.querySelector('span').textContent
+					fields.secondSize.add(new Option(radio.value + ' · ' + range + ' · ' + money(price * 0.6), radio.value))
+				}
+				function updateBooking() {
+					const choice = packages.querySelector('input:checked')
+					if (!choice) return
+					const price = prices.get(choice.value)
+					const summary = choice.value + ' Tree Spa · ' + money(price)
+					document.getElementById('spa-selection').textContent = summary
+					document.getElementById('spa-summary').textContent = summary
+					second.disabled = second.hidden = !fields.addTree.checked
+					const size = fields.addTree.checked && fields.secondSize.value
+					const base = prices.get(size) || 0
+					const savings = Math.round(base * 0.4)
+					const amount = money(price + base - savings)
+					discount.textContent = size ? size + ' second tree · ' + money(base - savings) +
+						' after 40% off (save ' + money(savings) + ')' : ''
+					const pending = fields.addTree.checked && !size
+					total.textContent = pending ? 'Choose the second size to see your total.' : 'Total due upon completion: ' + amount
+					fields.consent.disabled = fields.signature.disabled = pending
+					agreement.textContent = pending ? 'Choose a second tree size before signing.' :
+						'I authorize Duff Tree Service to perform the ' + choice.value + ' Tree Spa treatment on the first tree' +
+						(size ? ' and the ' + size + ' Tree Spa treatment on the second tree at 40% off' : '') +
+						'. I agree to pay ' + amount + ' upon completion of the service. By typing my name below, I sign this agreement electronically.'
+					if (!dialog.open) showReview(false)
+					fields.consent.checked = false
+					fields.signature.value = ''
+					status.textContent = ''
+				}
+				fields.addTree.addEventListener('change', updateBooking)
+				fields.secondSize.addEventListener('change', updateBooking)
+				packages.addEventListener('change', updateBooking)
+				packages.addEventListener('submit', event => {
+					event.preventDefault()
+					updateBooking()
+					dialog.showModal()
+					dialog.scrollTop = 0
+				})
+				close.onclick = () => dialog.close()
+				details.addEventListener('invalid', event => {
+					event.target.classList.add('spa-invalid')
+				}, true)
+				dialog.addEventListener('close', () => {
+					booking = null
+					review.querySelector('dl').replaceChildren()
+					details.querySelectorAll('.spa-invalid').forEach(field => field.classList.remove('spa-invalid'))
+				})
+				const normalize = value => value.trim().replace(/\s+/g, ' ').toLowerCase()
+				details.addEventListener('input', () => {
+					status.textContent = ''
+					for (const field of details.querySelectorAll('textarea, input:not([type=checkbox], [type=hidden])')) {
+						field.setCustomValidity(field.value.trim() ? '' : 'Please complete this field.')
+					}
+					if (fields.phone.value.replace(/\D/g, '').length < 10) {
+						fields.phone.setCustomValidity('Enter a phone number with area code.')
+					}
+					if (normalize(fields.signature.value) !== normalize(fields.customer.value)) {
+						fields.signature.setCustomValidity('Sign with the full name entered above.')
+					}
+					details.querySelectorAll('.spa-invalid:valid').forEach(field => field.classList.remove('spa-invalid'))
+				})
+				details.addEventListener('submit', event => {
+					event.preventDefault()
+					const contact = {
+						name: fields.customer.value.trim(),
+						street_address: fields.address.value.trim(),
+						email: fields.email.value.trim(),
+						phone: fields.phone.value.trim(),
+						extra: {
+							'Tree Spa booking': document.getElementById('spa-summary').textContent,
+							'Tree and location': fields.tree.value.trim(),
+							...(fields.addTree.checked ? {
+								'Second package': discount.textContent,
+								'Second tree and location': fields.secondTree.value.trim()
+							} : {}),
+							'Booking total': total.textContent,
+							'Payment agreement': agreement.textContent,
+							'Consent': fields.consent.value,
+							'Electronic signature': fields.signature.value.trim(),
+							'Signed at UTC': new Date().toISOString()
+						}
+					}
+					booking = contact
+					edit.hidden = send.hidden = false
+					confirmation.style.display = ''
+					renderReview(contact)
+				})
+				function renderReview(contact) {
+					const list = review.querySelector('dl')
+					list.replaceChildren()
+					for (const [label, value] of Object.entries({
+						Name: contact.name,
+						'Service address': contact.street_address,
+						Email: contact.email,
+						Phone: contact.phone,
+						...contact.extra
+					})) {
+						const term = document.createElement('dt')
+						const description = document.createElement('dd')
+						term.textContent = label
+						description.textContent = value
+						list.append(term, description)
+					}
+					showReview(true)
+					heading.focus()
+				}
+				send.onclick = async () => {
+					if (preview || !booking || send.disabled || send.hidden) return
+					if (!payload) {
+						status.textContent = customElements.get('altcha-widget')
+							? 'Please complete the verification above before booking.'
+							: 'Verification could not load. Refresh the page or call 402-936-8050.'
+						status.focus()
+						return
+					}
+					send.disabled = close.disabled = true
+					review.inert = true
+					status.textContent = 'Sending your signed booking…'
+					try {
+						const response = await fetch('https://executor.instantestimatecentral.com/send_contact_email', {
+							method: 'POST',
+							headers: { 'Content-Type': 'application/json' },
+							body: JSON.stringify({ contact: booking, altcha_payload: payload }),
+							signal: AbortSignal.timeout(30000)
+						})
+						if (!response.ok) throw new Error('Booking delivery failed')
+						details.reset()
+						edit.hidden = send.hidden = true
+						confirmation.style.display = 'none'
+						status.textContent = 'Thank you! Your signed Tree Spa booking was sent. We’ll contact you to arrange a service date.'
+					} catch {
+						status.textContent = 'We couldn’t confirm delivery. Please call 402-936-8050 to check your booking before sending again.'
+					} finally {
+						review.inert = false
+						send.disabled = close.disabled = false
+						payload = null
+						verification.reset?.()
+						status.focus()
+					}
+				}
+				updateBooking()
+			})()
+		</script>
+		<p>Between sizes or measuring a tree with multiple trunks? Call or text <a href="tel:402-936-8050">402-936-8050</a> and we’ll help.</p>
+	</section>
+	<section class="spa-faq" id="tree-spa-faq">
+		<h2>Frequently asked questions</h2>
+		<details open>
+			<summary>Can Tree Spa save a declining tree?</summary>
+			<p>It depends on what’s causing the decline and how much healthy root and branch growth remains. If packed soil or a buried root flare is part of the problem, treatment may help. A tree with extensive decay or root loss may be too far gone to recover.</p>
+		</details>
+		<details>
+			<summary>How soon will I see a difference?</summary>
+			<p>The first encouraging sign may be that the canopy stops thinning. Fuller growth or better leaf color may take until the second growing season or longer. Take a photo from the same spot at the same time each year to compare.</p>
+		</details>
+		<details>
+			<summary>My tree looks healthy. Should I wait for symptoms?</summary>
+			<p>If the trunk is buried or heavy equipment recently crossed the yard, it’s worth checking the roots now. A tree can look healthy for years after the soil around it changes. An inspection may be all it needs.</p>
+		</details>
+		<details>
+			<summary>Can treatment help after construction or drought?</summary>
+			<p>Heavy equipment can squeeze air spaces out of the soil. Loosening that soil can help water reach surviving roots. After drought, the outlook depends on how much damage the tree sustained and whether it’s getting enough water now. Tell us when the work or dry spell happened and when you first noticed changes.</p>
+		</details>
+		<details>
+			<summary>How do you work around roots without cutting them?</summary>
+			<p>We use <a href="/air_spading.html">compressed air to move soil</a> so we can see individual roots. We protect the large roots that support the tree and assess any roots pressing into the trunk before deciding whether to prune them.</p>
+		</details>
+		<details>
+			<summary>Does Tree Spa treat insects or diseases?</summary>
+			<p>The six steps focus on roots and soil. If you’ve noticed holes in the bark, spots on leaves or insects, send us a close-up and a photo of the whole tree. A specific pest or disease may need separate treatment.</p>
+		</details>
+		<details>
+			<summary>What should I do after the visit?</summary>
+			<p>Follow the watering guidance for your tree and soil. Keep wood chips spread in a flat layer 2 to 4 inches deep, with a gap around the trunk. Ask anyone who works on your lawn to leave the root flare exposed and keep heavy equipment off the treated area.</p>
+		</details>
+		<details>
+			<summary>How often should I have my tree checked?</summary>
+			<p>Every one to three years is a useful starting point. Mature trees and trees recovering from stress may benefit from a yearly check. An inspection helps determine whether more work is needed.</p>
+		</details>
+		<details>
+			<summary>Does the treatment change with the price?</summary>
+			<p>Every package includes all six steps. Choose a size for your first tree, then add a second tree at the same address for 40% off its package price. For more than two trees, <a href="tel:402-936-8050">call us</a> to plan the visit.</p>
+		</details>
+	</section>
+	<p>Unsure which option fits your tree? Text a photo of the whole tree and one of the trunk at ground level to <a href="sms:4029368050">402-936-8050</a>.</p>
+</div>
